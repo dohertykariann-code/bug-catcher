@@ -2,7 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import * as handlerModule from '../handler.js';
 import { createNextHandler } from '../next.js';
 
-const handleSpy = vi.spyOn(handlerModule, 'handleBugReport');
+vi.mock('../handler.js', () => ({ handleBugReport: vi.fn() }));
+const handleSpy = vi.mocked(handlerModule.handleBugReport);
 
 function makeNextRequest(body: unknown, ip = '5.5.5.5') {
   return {

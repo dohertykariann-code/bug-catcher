@@ -3,7 +3,8 @@ import { createFlushJob } from '../backup.js';
 import * as sheetsModule from '../sheets.js';
 import type { UnflushedRow } from '../types.js';
 
-const appendSpy = vi.spyOn(sheetsModule, 'appendRow');
+vi.mock('../sheets.js', () => ({ appendRow: vi.fn() }));
+const appendSpy = vi.mocked(sheetsModule.appendRow);
 
 const sampleRow: UnflushedRow = {
   id: 'row-1',
